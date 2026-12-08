@@ -21,8 +21,13 @@ import { Route as AdminRouteImport } from './routes/admin'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ServiceAreasIndexRouteImport } from './routes/service-areas/index'
 import { Route as ServiceAreasWestAshleyRouteImport } from './routes/service-areas/west-ashley'
+import { Route as ServiceAreasSummervilleRouteImport } from './routes/service-areas/summerville'
+import { Route as ServiceAreasSullivansIslandRouteImport } from './routes/service-areas/sullivans-island'
+import { Route as ServiceAreasNorthCharlestonRouteImport } from './routes/service-areas/north-charleston'
 import { Route as ServiceAreasMountPleasantRouteImport } from './routes/service-areas/mount-pleasant'
 import { Route as ServiceAreasJamesIslandRouteImport } from './routes/service-areas/james-island'
+import { Route as ServiceAreasIsleOfPalmsRouteImport } from './routes/service-areas/isle-of-palms'
+import { Route as ServiceAreasFollyBeachRouteImport } from './routes/service-areas/folly-beach'
 import { Route as ServiceAreasDowntownCharlestonRouteImport } from './routes/service-areas/downtown-charleston'
 import { Route as ServiceAreasDanielIslandRouteImport } from './routes/service-areas/daniel-island'
 
@@ -86,6 +91,23 @@ const ServiceAreasWestAshleyRoute = ServiceAreasWestAshleyRouteImport.update({
   path: '/service-areas/west-ashley',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServiceAreasSummervilleRoute = ServiceAreasSummervilleRouteImport.update({
+  id: '/service-areas/summerville',
+  path: '/service-areas/summerville',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServiceAreasSullivansIslandRoute =
+  ServiceAreasSullivansIslandRouteImport.update({
+    id: '/service-areas/sullivans-island',
+    path: '/service-areas/sullivans-island',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ServiceAreasNorthCharlestonRoute =
+  ServiceAreasNorthCharlestonRouteImport.update({
+    id: '/service-areas/north-charleston',
+    path: '/service-areas/north-charleston',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ServiceAreasMountPleasantRoute =
   ServiceAreasMountPleasantRouteImport.update({
     id: '/service-areas/mount-pleasant',
@@ -95,6 +117,16 @@ const ServiceAreasMountPleasantRoute =
 const ServiceAreasJamesIslandRoute = ServiceAreasJamesIslandRouteImport.update({
   id: '/service-areas/james-island',
   path: '/service-areas/james-island',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServiceAreasIsleOfPalmsRoute = ServiceAreasIsleOfPalmsRouteImport.update({
+  id: '/service-areas/isle-of-palms',
+  path: '/service-areas/isle-of-palms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServiceAreasFollyBeachRoute = ServiceAreasFollyBeachRouteImport.update({
+  id: '/service-areas/folly-beach',
+  path: '/service-areas/folly-beach',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ServiceAreasDowntownCharlestonRoute =
@@ -123,8 +155,13 @@ export interface FileRoutesByFullPath {
   '/team': typeof TeamRoute
   '/service-areas/daniel-island': typeof ServiceAreasDanielIslandRoute
   '/service-areas/downtown-charleston': typeof ServiceAreasDowntownCharlestonRoute
+  '/service-areas/folly-beach': typeof ServiceAreasFollyBeachRoute
+  '/service-areas/isle-of-palms': typeof ServiceAreasIsleOfPalmsRoute
   '/service-areas/james-island': typeof ServiceAreasJamesIslandRoute
   '/service-areas/mount-pleasant': typeof ServiceAreasMountPleasantRoute
+  '/service-areas/north-charleston': typeof ServiceAreasNorthCharlestonRoute
+  '/service-areas/sullivans-island': typeof ServiceAreasSullivansIslandRoute
+  '/service-areas/summerville': typeof ServiceAreasSummervilleRoute
   '/service-areas/west-ashley': typeof ServiceAreasWestAshleyRoute
   '/service-areas/': typeof ServiceAreasIndexRoute
 }
@@ -141,8 +178,13 @@ export interface FileRoutesByTo {
   '/team': typeof TeamRoute
   '/service-areas/daniel-island': typeof ServiceAreasDanielIslandRoute
   '/service-areas/downtown-charleston': typeof ServiceAreasDowntownCharlestonRoute
+  '/service-areas/folly-beach': typeof ServiceAreasFollyBeachRoute
+  '/service-areas/isle-of-palms': typeof ServiceAreasIsleOfPalmsRoute
   '/service-areas/james-island': typeof ServiceAreasJamesIslandRoute
   '/service-areas/mount-pleasant': typeof ServiceAreasMountPleasantRoute
+  '/service-areas/north-charleston': typeof ServiceAreasNorthCharlestonRoute
+  '/service-areas/sullivans-island': typeof ServiceAreasSullivansIslandRoute
+  '/service-areas/summerville': typeof ServiceAreasSummervilleRoute
   '/service-areas/west-ashley': typeof ServiceAreasWestAshleyRoute
   '/service-areas': typeof ServiceAreasIndexRoute
 }
@@ -160,8 +202,13 @@ export interface FileRoutesById {
   '/team': typeof TeamRoute
   '/service-areas/daniel-island': typeof ServiceAreasDanielIslandRoute
   '/service-areas/downtown-charleston': typeof ServiceAreasDowntownCharlestonRoute
+  '/service-areas/folly-beach': typeof ServiceAreasFollyBeachRoute
+  '/service-areas/isle-of-palms': typeof ServiceAreasIsleOfPalmsRoute
   '/service-areas/james-island': typeof ServiceAreasJamesIslandRoute
   '/service-areas/mount-pleasant': typeof ServiceAreasMountPleasantRoute
+  '/service-areas/north-charleston': typeof ServiceAreasNorthCharlestonRoute
+  '/service-areas/sullivans-island': typeof ServiceAreasSullivansIslandRoute
+  '/service-areas/summerville': typeof ServiceAreasSummervilleRoute
   '/service-areas/west-ashley': typeof ServiceAreasWestAshleyRoute
   '/service-areas/': typeof ServiceAreasIndexRoute
 }
@@ -180,8 +227,13 @@ export interface FileRouteTypes {
     | '/team'
     | '/service-areas/daniel-island'
     | '/service-areas/downtown-charleston'
+    | '/service-areas/folly-beach'
+    | '/service-areas/isle-of-palms'
     | '/service-areas/james-island'
     | '/service-areas/mount-pleasant'
+    | '/service-areas/north-charleston'
+    | '/service-areas/sullivans-island'
+    | '/service-areas/summerville'
     | '/service-areas/west-ashley'
     | '/service-areas/'
   fileRoutesByTo: FileRoutesByTo
@@ -198,8 +250,13 @@ export interface FileRouteTypes {
     | '/team'
     | '/service-areas/daniel-island'
     | '/service-areas/downtown-charleston'
+    | '/service-areas/folly-beach'
+    | '/service-areas/isle-of-palms'
     | '/service-areas/james-island'
     | '/service-areas/mount-pleasant'
+    | '/service-areas/north-charleston'
+    | '/service-areas/sullivans-island'
+    | '/service-areas/summerville'
     | '/service-areas/west-ashley'
     | '/service-areas'
   id:
@@ -216,8 +273,13 @@ export interface FileRouteTypes {
     | '/team'
     | '/service-areas/daniel-island'
     | '/service-areas/downtown-charleston'
+    | '/service-areas/folly-beach'
+    | '/service-areas/isle-of-palms'
     | '/service-areas/james-island'
     | '/service-areas/mount-pleasant'
+    | '/service-areas/north-charleston'
+    | '/service-areas/sullivans-island'
+    | '/service-areas/summerville'
     | '/service-areas/west-ashley'
     | '/service-areas/'
   fileRoutesById: FileRoutesById
@@ -235,8 +297,13 @@ export interface RootRouteChildren {
   TeamRoute: typeof TeamRoute
   ServiceAreasDanielIslandRoute: typeof ServiceAreasDanielIslandRoute
   ServiceAreasDowntownCharlestonRoute: typeof ServiceAreasDowntownCharlestonRoute
+  ServiceAreasFollyBeachRoute: typeof ServiceAreasFollyBeachRoute
+  ServiceAreasIsleOfPalmsRoute: typeof ServiceAreasIsleOfPalmsRoute
   ServiceAreasJamesIslandRoute: typeof ServiceAreasJamesIslandRoute
   ServiceAreasMountPleasantRoute: typeof ServiceAreasMountPleasantRoute
+  ServiceAreasNorthCharlestonRoute: typeof ServiceAreasNorthCharlestonRoute
+  ServiceAreasSullivansIslandRoute: typeof ServiceAreasSullivansIslandRoute
+  ServiceAreasSummervilleRoute: typeof ServiceAreasSummervilleRoute
   ServiceAreasWestAshleyRoute: typeof ServiceAreasWestAshleyRoute
   ServiceAreasIndexRoute: typeof ServiceAreasIndexRoute
 }
@@ -327,6 +394,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServiceAreasWestAshleyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/service-areas/summerville': {
+      id: '/service-areas/summerville'
+      path: '/service-areas/summerville'
+      fullPath: '/service-areas/summerville'
+      preLoaderRoute: typeof ServiceAreasSummervilleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/service-areas/sullivans-island': {
+      id: '/service-areas/sullivans-island'
+      path: '/service-areas/sullivans-island'
+      fullPath: '/service-areas/sullivans-island'
+      preLoaderRoute: typeof ServiceAreasSullivansIslandRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/service-areas/north-charleston': {
+      id: '/service-areas/north-charleston'
+      path: '/service-areas/north-charleston'
+      fullPath: '/service-areas/north-charleston'
+      preLoaderRoute: typeof ServiceAreasNorthCharlestonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/service-areas/mount-pleasant': {
       id: '/service-areas/mount-pleasant'
       path: '/service-areas/mount-pleasant'
@@ -339,6 +427,20 @@ declare module '@tanstack/react-router' {
       path: '/service-areas/james-island'
       fullPath: '/service-areas/james-island'
       preLoaderRoute: typeof ServiceAreasJamesIslandRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/service-areas/isle-of-palms': {
+      id: '/service-areas/isle-of-palms'
+      path: '/service-areas/isle-of-palms'
+      fullPath: '/service-areas/isle-of-palms'
+      preLoaderRoute: typeof ServiceAreasIsleOfPalmsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/service-areas/folly-beach': {
+      id: '/service-areas/folly-beach'
+      path: '/service-areas/folly-beach'
+      fullPath: '/service-areas/folly-beach'
+      preLoaderRoute: typeof ServiceAreasFollyBeachRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/service-areas/downtown-charleston': {
@@ -371,8 +473,13 @@ const rootRouteChildren: RootRouteChildren = {
   TeamRoute: TeamRoute,
   ServiceAreasDanielIslandRoute: ServiceAreasDanielIslandRoute,
   ServiceAreasDowntownCharlestonRoute: ServiceAreasDowntownCharlestonRoute,
+  ServiceAreasFollyBeachRoute: ServiceAreasFollyBeachRoute,
+  ServiceAreasIsleOfPalmsRoute: ServiceAreasIsleOfPalmsRoute,
   ServiceAreasJamesIslandRoute: ServiceAreasJamesIslandRoute,
   ServiceAreasMountPleasantRoute: ServiceAreasMountPleasantRoute,
+  ServiceAreasNorthCharlestonRoute: ServiceAreasNorthCharlestonRoute,
+  ServiceAreasSullivansIslandRoute: ServiceAreasSullivansIslandRoute,
+  ServiceAreasSummervilleRoute: ServiceAreasSummervilleRoute,
   ServiceAreasWestAshleyRoute: ServiceAreasWestAshleyRoute,
   ServiceAreasIndexRoute: ServiceAreasIndexRoute,
 }

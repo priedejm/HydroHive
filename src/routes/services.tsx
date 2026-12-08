@@ -102,6 +102,9 @@ function ServicesPage() {
                 <SectionReveal>
                   <div className="overflow-hidden rounded-3xl shadow-lg border-4 border-white">
                     <img
+ loading="lazy"
+ decoding="async"
+
                       src={s.image}
                       alt={s.name}
                       className="w-full aspect-[4/3] object-cover"

@@ -18,19 +18,33 @@ export function SectionReveal({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const show = () => {
+      timer = setTimeout(() => setVisible(true), delay);
+    };
+    // Never leave content hidden: no IntersectionObserver (old Safari), or the
+    // observer never fires (e.g. a very tall section or a busy iOS tab), means
+    // we reveal anyway.
+    if (typeof IntersectionObserver === "undefined") {
+      show();
+      return () => clearTimeout(timer);
+    }
     const io = new IntersectionObserver(
       (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            setTimeout(() => setVisible(true), delay);
-            io.disconnect();
-          }
-        });
+        if (entries.some((e) => e.isIntersecting)) {
+          io.disconnect();
+          show();
+        }
       },
-      { threshold: 0.12 },
+      { threshold: 0, rootMargin: "0px 0px -8% 0px" },
     );
     io.observe(el);
-    return () => io.disconnect();
+    const failsafe = setTimeout(() => setVisible(true), 4000 + delay);
+    return () => {
+      io.disconnect();
+      clearTimeout(timer);
+      clearTimeout(failsafe);
+    };
   }, [delay]);
 
   const Comp = Tag as "div";

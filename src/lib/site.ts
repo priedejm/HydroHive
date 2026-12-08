@@ -18,7 +18,16 @@ export function getServicePath(slug: ServiceSlug): string {
 }
 
 export type LocationSlug =
-  "downtown-charleston" | "mount-pleasant" | "james-island" | "west-ashley" | "daniel-island";
+  | "downtown-charleston"
+  | "mount-pleasant"
+  | "james-island"
+  | "west-ashley"
+  | "daniel-island"
+  | "folly-beach"
+  | "sullivans-island"
+  | "isle-of-palms"
+  | "summerville"
+  | "north-charleston";
 
 export const LOCATION_ROUTES: Array<{ slug: LocationSlug; path: string }> = [
   { slug: "downtown-charleston", path: "/service-areas/downtown-charleston" },
@@ -26,6 +35,22 @@ export const LOCATION_ROUTES: Array<{ slug: LocationSlug; path: string }> = [
   { slug: "james-island", path: "/service-areas/james-island" },
   { slug: "west-ashley", path: "/service-areas/west-ashley" },
   { slug: "daniel-island", path: "/service-areas/daniel-island" },
+  { slug: "folly-beach", path: "/service-areas/folly-beach" },
+  { slug: "sullivans-island", path: "/service-areas/sullivans-island" },
+  { slug: "isle-of-palms", path: "/service-areas/isle-of-palms" },
+  { slug: "summerville", path: "/service-areas/summerville" },
+  { slug: "north-charleston", path: "/service-areas/north-charleston" },
+];
+
+// Groups the (long) list of areas in the header menu and on the service-areas
+// page. Every location slug should appear exactly once.
+export const LOCATION_GROUPS: Array<{ label: string; slugs: LocationSlug[] }> = [
+  { label: "Charleston", slugs: ["downtown-charleston", "west-ashley", "james-island"] },
+  {
+    label: "East Cooper & Beaches",
+    slugs: ["mount-pleasant", "daniel-island", "sullivans-island", "isle-of-palms"],
+  },
+  { label: "Islands & Inland", slugs: ["folly-beach", "north-charleston", "summerville"] },
 ];
 
 /** Which content page holds each service's text. */
@@ -43,6 +68,11 @@ export const LOCATION_PAGE: Record<LocationSlug, AreaPageKey> = {
   "james-island": "jamesIsland",
   "west-ashley": "westAshley",
   "daniel-island": "danielIsland",
+  "folly-beach": "follyBeach",
+  "sullivans-island": "sullivansIsland",
+  "isle-of-palms": "isleOfPalms",
+  summerville: "summerville",
+  "north-charleston": "northCharleston",
 };
 
 export function getLocationPath(slug: LocationSlug): string {

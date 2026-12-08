@@ -61,6 +61,31 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://thehydrohive.com/service-areas/folly-beach</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thehydrohive.com/service-areas/sullivans-island</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thehydrohive.com/service-areas/isle-of-palms</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thehydrohive.com/service-areas/summerville</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thehydrohive.com/service-areas/north-charleston</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://thehydrohive.com/gallery</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>

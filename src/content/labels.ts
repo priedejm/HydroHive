@@ -16,6 +16,11 @@ export const LABELS: LabelConfig = {
     { key: "jamesIsland", label: "James Island", path: "/service-areas/james-island" },
     { key: "westAshley", label: "West Ashley", path: "/service-areas/west-ashley" },
     { key: "danielIsland", label: "Daniel Island", path: "/service-areas/daniel-island" },
+    { key: "follyBeach", label: "Folly Beach", path: "/service-areas/folly-beach" },
+    { key: "sullivansIsland", label: "Sullivan's Island", path: "/service-areas/sullivans-island" },
+    { key: "isleOfPalms", label: "Isle of Palms", path: "/service-areas/isle-of-palms" },
+    { key: "summerville", label: "Summerville", path: "/service-areas/summerville" },
+    { key: "northCharleston", label: "North Charleston", path: "/service-areas/north-charleston" },
     { key: "gallery", label: "Before & After", path: "/gallery" },
     { key: "team", label: "Meet the Hive", path: "/team" },
     { key: "contact", label: "Contact / Free Estimate", path: "/contact" },
@@ -159,6 +164,11 @@ export const LABELS: LabelConfig = {
     "jamesIsland.local.neighborhoods": "Neighborhood",
     "westAshley.local.neighborhoods": "Neighborhood",
     "danielIsland.local.neighborhoods": "Neighborhood",
+    "follyBeach.local.neighborhoods": "Neighborhood",
+    "sullivansIsland.local.neighborhoods": "Neighborhood",
+    "isleOfPalms.local.neighborhoods": "Neighborhood",
+    "summerville.local.neighborhoods": "Neighborhood",
+    "northCharleston.local.neighborhoods": "Neighborhood",
     "gallery.projects.items": "Project",
     "team.members.items": "Team member",
     "team.members.items[].bio": "Paragraph",
@@ -184,7 +194,18 @@ for (const p of ["residential", "commercial", "dock", "drone"]) {
     [`${p}.about.cta`]: "Quote button text",
   });
 }
-for (const p of ["downtownCharleston", "mountPleasant", "jamesIsland", "westAshley", "danielIsland"]) {
+for (const p of [
+  "downtownCharleston",
+  "mountPleasant",
+  "jamesIsland",
+  "westAshley",
+  "danielIsland",
+  "follyBeach",
+  "sullivansIsland",
+  "isleOfPalms",
+  "summerville",
+  "northCharleston",
+]) {
   Object.assign(LABELS.sections, {
     [`${p}.about`]: "Area name & card (also used in the menus)",
     [`${p}.hero`]: "Top of page",

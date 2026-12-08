@@ -9,6 +9,10 @@ export const getRouter = () => {
     routeTree,
     context: { queryClient },
     scrollRestoration: true,
+    // Each page is its own code-split chunk. Start fetching it as soon as a
+    // link is hovered/touched so the click itself is instant.
+    defaultPreload: "intent",
+    defaultPreloadDelay: 0,
     defaultPreloadStaleTime: 0,
   });
 

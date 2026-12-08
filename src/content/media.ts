@@ -22,8 +22,8 @@ import type { SlotDef } from "@/cms/types";
 
 import logo from "@/assets/hydro-hive-logo.svg";
 import wordmark from "@/assets/hydro-hive-bee-wordmark.svg";
-import benPhoto from "@/assets/Ben.png";
-import natePhoto from "@/assets/Nate.png";
+import benPhoto from "@/assets/Ben.jpg";
+import natePhoto from "@/assets/Nate.jpg";
 import chaseBank from "@/assets/ChaseBank.png";
 import church from "@/assets/Church.png";
 import aptCommercial from "@/assets/aptCommercial.jpeg";

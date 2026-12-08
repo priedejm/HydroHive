@@ -685,6 +685,106 @@ export const DEFAULTS = {
     },
   },
 
+  follyBeach: {
+    about: {
+      name: "Folly Beach",
+      region: "Folly Beach",
+      short:
+        "Salt-air beach homes and rentals on Folly Island - soft washing and coastal-ready care for siding, decks, and walkways.",
+      cardLink: "View Folly Beach services",
+    },
+    hero: {
+      title: "Exterior cleaning in Folly Beach, SC",
+    },
+    local: {
+      title: "Locally trusted in Folly Beach",
+      body: "Folly Beach homes and vacation rentals live in constant salt spray, sand, and humidity, which means algae, mildew, and a gray film on siding, railings, and decks. We soft wash exteriors, pressure wash driveways, walkways, and pool decks, and schedule around rental turnover so your property stays guest-ready.",
+      neighborhoods: ["Center Street", "The Washout", "East Ashley Avenue", "West Ashley Avenue"],
+      servicesTitle: "Services available in Folly Beach",
+      servingLine: "Serving Folly Beach & the Lowcountry",
+    },
+  },
+
+  sullivansIsland: {
+    about: {
+      name: "Sullivan's Island",
+      region: "Sullivan's Island",
+      short:
+        "Historic beach cottages and modern coastal homes on Sullivan's Island - gentle soft washing for salt-weathered exteriors.",
+      cardLink: "View Sullivan's Island services",
+    },
+    hero: {
+      title: "Exterior cleaning in Sullivan's Island, SC",
+    },
+    local: {
+      title: "Locally trusted in Sullivan's Island",
+      body: "Sullivan's Island's mix of historic cottages and newer coastal homes takes a beating from salt air and ocean humidity. We use low-pressure soft washing that lifts algae and salt haze from wood siding, stucco, and roofs without harming paint or older materials, and pressure wash decks, drives, and walkways.",
+      neighborhoods: ["Middle Street", "Station 22", "Station 26", "Fort Moultrie"],
+      servicesTitle: "Services available in Sullivan's Island",
+      servingLine: "Serving Sullivan's Island & the Lowcountry",
+    },
+  },
+
+  isleOfPalms: {
+    about: {
+      name: "Isle of Palms",
+      region: "Isle of Palms",
+      short:
+        "Beach homes, rentals, and Wild Dunes properties on the Isle of Palms - soft washing and pressure washing built for salt air.",
+      cardLink: "View Isle of Palms services",
+    },
+    hero: {
+      title: "Exterior cleaning in Isle of Palms, SC",
+    },
+    local: {
+      title: "Locally trusted in Isle of Palms",
+      body: "Isle of Palms properties face salt spray, sand, and heavy sun year-round. We soft wash siding and roofs, pressure wash driveways, pool decks, and pavers, and take care of docks along the Intracoastal Waterway - and we work around rental schedules so homes are ready for the next guests.",
+      neighborhoods: ["Wild Dunes", "Front Beach", "Palm Boulevard", "Waterway Island"],
+      servicesTitle: "Services available in Isle of Palms",
+      servingLine: "Serving Isle of Palms & the Lowcountry",
+    },
+  },
+
+  summerville: {
+    about: {
+      name: "Summerville",
+      region: "Summerville",
+      short:
+        "Tree-shaded homes and fast-growing neighborhoods across Summerville - soft washing for algae, mildew, and pollen.",
+      cardLink: "View Summerville services",
+    },
+    hero: {
+      title: "Exterior cleaning in Summerville, SC",
+    },
+    local: {
+      title: "Locally trusted in Summerville",
+      body: "Summerville's pines, shade, and humidity are tough on siding, roofs, and driveways, and the heavy spring pollen doesn't help. We soft wash homes and roofs, pressure wash driveways and patios, and handle businesses along Main Street and the surrounding growth corridors.",
+      neighborhoods: ["Historic Summerville", "Nexton", "Cane Bay", "Carolina Bay"],
+      servicesTitle: "Services available in Summerville",
+      servingLine: "Serving Summerville & the Lowcountry",
+    },
+  },
+
+  northCharleston: {
+    about: {
+      name: "North Charleston",
+      region: "North Charleston",
+      short:
+        "Homes, shopping centers, and commercial properties across North Charleston - pressure washing and soft washing done on your schedule.",
+      cardLink: "View North Charleston services",
+    },
+    hero: {
+      title: "Exterior cleaning in North Charleston, SC",
+    },
+    local: {
+      title: "Locally trusted in North Charleston",
+      body: "From Park Circle bungalows to retail centers and warehouses along Rivers Avenue and Ashley Phosphate, North Charleston properties collect grime fast. We pressure wash lots, sidewalks, and storefronts, soft wash homes and roofs, and offer after-hours scheduling for businesses.",
+      neighborhoods: ["Park Circle", "Northwoods", "Centre Pointe", "Ashley Phosphate"],
+      servicesTitle: "Services available in North Charleston",
+      servingLine: "Serving North Charleston & the Lowcountry",
+    },
+  },
+
   gallery: {
     hero: {
       eyebrow: "Portfolio",
@@ -796,7 +896,12 @@ export type AreaPageKey =
   | "mountPleasant"
   | "jamesIsland"
   | "westAshley"
-  | "danielIsland";
+  | "danielIsland"
+  | "follyBeach"
+  | "sullivansIsland"
+  | "isleOfPalms"
+  | "summerville"
+  | "northCharleston";
 
 /** Derived contact strings, shared by components and the JSON-LD helpers. */
 export function contactInfo(c: Content["site"]["contact"]) {

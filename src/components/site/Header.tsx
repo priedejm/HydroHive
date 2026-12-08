@@ -1,6 +1,6 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Menu, X, Instagram, ChevronDown } from "lucide-react";
+import { Menu, Instagram, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
@@ -8,6 +8,7 @@ import {
   NAV,
   SERVICE_ROUTES,
   LOCATION_ROUTES,
+  LOCATION_GROUPS,
   SERVICE_PAGE,
   LOCATION_PAGE,
   getServicePath,
@@ -26,8 +27,14 @@ export function Header() {
   const logo = useImage("site-logo");
   const { contact } = content.site;
   const { nav, ctaLabel, followUs } = content.site.header;
-  const services = SERVICE_ROUTES.map((r) => ({ slug: r.slug, name: content[SERVICE_PAGE[r.slug]].about.name }));
-  const locations = LOCATION_ROUTES.map((r) => ({ slug: r.slug, name: content[LOCATION_PAGE[r.slug]].about.name }));
+  const services = SERVICE_ROUTES.map((r) => ({
+    slug: r.slug,
+    name: content[SERVICE_PAGE[r.slug]].about.name,
+  }));
+  const locations = LOCATION_ROUTES.map((r) => ({
+    slug: r.slug,
+    name: content[LOCATION_PAGE[r.slug]].about.name,
+  }));
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -50,7 +57,11 @@ export function Header() {
       )}
     >
       <div className="mx-auto grid max-w-7xl grid-cols-[auto_1fr_auto] items-center gap-4 px-4 py-3 sm:px-6 lg:px-8">
-        <Link to="/" className="flex items-center gap-2 shrink-0" aria-label={`${contact.name} home`}>
+        <Link
+          to="/"
+          className="flex items-center gap-2 shrink-0"
+          aria-label={`${contact.name} home`}
+        >
           <img src={logo} alt={contact.name} className="h-12 w-auto sm:h-14" />
         </Link>
 
@@ -115,16 +126,32 @@ export function Header() {
                   </Link>
                   {areasOpen && (
                     <div className="absolute left-1/2 top-full -translate-x-1/2 pt-2">
-                      <div className="min-w-[220px] rounded-2xl border border-border bg-card p-2 shadow-xl">
-                        {locations.map((l) => (
-                          <Link
-                            key={l.slug}
-                            to={getLocationPath(l.slug)}
-                            className="block rounded-xl px-3 py-2 text-sm font-medium text-navy hover:bg-navy/5"
-                          >
-                            {l.name}
-                          </Link>
+                      <div className="grid w-[640px] grid-cols-3 gap-2 rounded-2xl border border-border bg-card p-3 shadow-xl">
+                        {LOCATION_GROUPS.map((g) => (
+                          <div key={g.label}>
+                            <div className="px-3 pb-1 text-[11px] font-bold uppercase tracking-widest text-gold">
+                              {g.label}
+                            </div>
+                            {g.slugs
+                              .map((slug) => locations.find((l) => l.slug === slug))
+                              .filter((l) => !!l)
+                              .map((l) => (
+                                <Link
+                                  key={l.slug}
+                                  to={getLocationPath(l.slug)}
+                                  className="block rounded-xl px-3 py-2 text-sm font-medium text-navy hover:bg-navy/5"
+                                >
+                                  {l.name}
+                                </Link>
+                              ))}
+                          </div>
                         ))}
+                        <Link
+                          to="/service-areas"
+                          className="col-span-3 mt-1 border-t border-border px-3 pt-2 text-sm font-semibold text-navy hover:text-gold"
+                        >
+                          View all service areas →
+                        </Link>
                       </div>
                     </div>
                   )}
@@ -176,15 +203,8 @@ export function Header() {
             </SheetTrigger>
             <SheetContent side="right" className="w-[85%] max-w-sm bg-cream p-0 overflow-y-auto">
               <SheetTitle className="sr-only">Navigation</SheetTitle>
-              <div className="flex items-center justify-between p-4 border-b border-border">
+              <div className="flex items-center p-4 border-b border-border">
                 <img src={logo} alt="" className="h-10 w-auto" />
-                <button
-                  aria-label="Close menu"
-                  onClick={() => setMobileOpen(false)}
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full text-navy hover:bg-navy/5"
-                >
-                  <X className="h-5 w-5" />
-                </button>
               </div>
               <div className="flex flex-col p-4">
                 {NAV.map((item) => {

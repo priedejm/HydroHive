@@ -54,6 +54,8 @@ function TeamPage() {
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 pb-16">
             <div className="overflow-hidden rounded-3xl shadow-lg border-4 border-white">
               <img
+  decoding="async"
+
                 src={heroImage}
                 alt="The Hive crew on site"
                 className="w-full aspect-[4/3] object-cover object-bottom"
@@ -77,6 +79,9 @@ function TeamPage() {
                 <div className="mx-auto">
                   {resolveImage(m.photo) && (
                     <img
+ loading="lazy"
+ decoding="async"
+
                       src={resolveImage(m.photo)}
                       alt={`${m.first} - Hydro Hive crew`}
                       className="h-80 w-auto object-contain"

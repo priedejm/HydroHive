@@ -65,6 +65,8 @@ export function BeforeAfterSlider({
         alt={`${alt} - after`}
         className="absolute inset-0 h-full w-full object-cover"
         draggable={false}
+ loading="lazy"
+ decoding="async"
         onDragStart={(e) => e.preventDefault()}
       />
       <img
@@ -73,6 +75,8 @@ export function BeforeAfterSlider({
         className="absolute inset-0 h-full w-full object-cover"
         style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}
         draggable={false}
+ loading="lazy"
+ decoding="async"
         onDragStart={(e) => e.preventDefault()}
       />
 

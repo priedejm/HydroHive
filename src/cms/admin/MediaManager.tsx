@@ -1,12 +1,13 @@
 import { useRef, useState } from "react";
 import { toast } from "sonner";
-import { ArrowLeft, ArrowRight, EyeOff, Play, RotateCcw, Trash2, Upload } from "lucide-react";
+import { ArrowDownToLine, ArrowUpToLine, EyeOff, Play, RotateCcw, Trash2, Upload } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { api } from "../api";
 import { composeList, composeSingle, composeVideo, isVideoUrl } from "../compose";
 import type { ServerSlot, SlotDef } from "../types";
 import { canOptimizeVideo, optimizeVideo } from "./optimizeVideo";
 import { optimizeImage } from "./optimizeImage";
+import { ReorderBar, ReorderHelp, useClickReorder } from "./reorder";
 
 const IMAGE_ACCEPT = "image/jpeg,image/png,image/webp,image/gif";
 const VIDEO_ACCEPT = "video/mp4,video/webm,video/quicktime,.mp4,.m4v,.mov,.webm";
@@ -302,7 +303,12 @@ function ListSlot({
   const noun = withVideo ? "photos or videos" : "photos";
   const up = useUploader(id, withVideo ? "media" : "image", refresh);
   const [busy, setBusy] = useState(false);
-  const items = composeList(def, server);
+  const baseItems = composeList(def, server);
+  // Shows the new order immediately while it saves; cleared once the server's copy is reloaded.
+  const [pending, setPending] = useState<string[] | null>(null);
+  const items = pending
+    ? [...pending.flatMap((pid) => baseItems.find((m) => m.id === pid) ?? []), ...baseItems.filter((m) => !pending.includes(m.id))]
+    : baseItems;
   const hidden = server?.hidden ?? [];
   const hiddenStatics = def.fallback.filter((f) => hidden.includes(`static_${f.key}`));
 
@@ -320,13 +326,20 @@ function ListSlot({
   };
 
   const ids = items.map((m) => m.id);
-  const move = (i: number, dir: -1 | 1) => {
-    const j = i + dir;
-    if (j < 0 || j >= ids.length) return;
-    const next = [...ids];
-    [next[i], next[j]] = [next[j], next[i]];
-    save(next, hidden);
+  const saveOrder = async (next: string[]) => {
+    setPending(next);
+    setBusy(true);
+    try {
+      await api.reorder(id, next, hidden);
+    } catch (e) {
+      toast.error(`Couldn't save the new order: ${(e as Error).message} The previous order was restored.`);
+    } finally {
+      setBusy(false);
+      await refresh();
+      setPending(null);
+    }
   };
+  const reorder = useClickReorder({ ids, onReorder: saveOrder, disabled: busy });
   const removeItem = async (i: number) => {
     const m = items[i];
     if (m.source === "static") {
@@ -363,53 +376,108 @@ function ListSlot({
   return (
     <div className="space-y-4">
       {items.length === 0 && <p className="text-sm text-navy/60">No {noun} - this section is hidden on the site until you add one.</p>}
+      {items.length > 1 && (
+        <ReorderBar
+          selecting={reorder.selecting}
+          count={items.length}
+          noun={noun}
+          saving={busy}
+          mode={reorder.mode}
+          setMode={reorder.setMode}
+          onCancel={reorder.cancel}
+        />
+      )}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-        {items.map((m, i) => (
-          <figure key={m.id} className="overflow-hidden rounded-xl border border-navy/10 bg-cream">
-            <div className="relative aspect-[4/3]">
-              {isVideoUrl(m.url) ? (
-                <>
-                  <video src={m.url} muted playsInline preload="metadata" className="size-full bg-navy object-cover" />
-                  <span className="absolute right-2 top-2 inline-flex items-center gap-1 rounded-full bg-navy/80 px-2 py-0.5 text-[11px] text-white">
-                    <Play className="size-3" /> Video
-                  </span>
-                </>
-              ) : (
-                <img src={m.url} alt="" className="size-full object-cover" loading="lazy" />
-              )}
-              <span className="absolute left-2 top-2 rounded-full bg-navy/80 px-2 py-0.5 text-[11px] text-white">{i + 1}</span>
-            </div>
-            <figcaption className="flex items-center justify-between gap-1 p-1.5">
-              <div className="flex">
-                <Button type="button" variant="ghost" size="icon" title="Move earlier" disabled={busy || i === 0} onClick={() => move(i, -1)}>
-                  <ArrowLeft className="size-4" />
-                </Button>
+        {items.map((m, i) => {
+          const selected = reorder.selectedId === m.id;
+          const target = reorder.selecting && !selected && !busy;
+          return (
+            <figure
+              key={m.id}
+              role="button"
+              tabIndex={0}
+              aria-pressed={selected}
+              onClick={() => reorder.click(m.id)}
+              onKeyDown={(e) => {
+                if (e.target !== e.currentTarget) return;
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  reorder.click(m.id);
+                }
+              }}
+              className={`group relative cursor-pointer overflow-hidden rounded-xl border border-navy/10 bg-cream transition-transform ${
+                selected ? "z-10 scale-[1.02] ring-4 ring-blue-500" : target ? "ring-2 ring-green-400" : ""
+              }`}
+            >
+              <div className="relative aspect-[4/3]">
+                {isVideoUrl(m.url) ? (
+                  <>
+                    <video src={m.url} muted playsInline preload="metadata" draggable={false} className="size-full bg-navy object-cover" />
+                    <span className="absolute right-2 top-2 inline-flex items-center gap-1 rounded-full bg-navy/80 px-2 py-0.5 text-[11px] text-white">
+                      <Play className="size-3" /> Video
+                    </span>
+                  </>
+                ) : (
+                  <img src={m.url} alt="" draggable={false} className="size-full object-cover" loading="lazy" />
+                )}
+                <span
+                  className={`absolute left-2 top-2 flex size-6 items-center justify-center rounded-full text-[11px] font-semibold shadow ${
+                    selected ? "bg-blue-500 text-white" : "bg-white/90 text-navy"
+                  }`}
+                >
+                  {i + 1}
+                </span>
+                {selected && (
+                  <>
+                    <div className="pointer-events-none absolute inset-0 bg-blue-500/20" />
+                    <span className="absolute bottom-2 right-2 rounded-full bg-blue-500 px-2 py-0.5 text-[10px] font-semibold uppercase text-white">Selected</span>
+                    <div className="absolute inset-x-2 top-9 flex justify-center gap-1.5">
+                      <button
+                        type="button"
+                        title="Move to the very start"
+                        onClick={(e) => (e.stopPropagation(), reorder.toEdge("top"))}
+                        className="flex items-center gap-1 rounded-full bg-white/95 px-2 py-0.5 text-[11px] font-medium text-navy shadow hover:bg-white"
+                      >
+                        <ArrowUpToLine className="size-3" /> First
+                      </button>
+                      <button
+                        type="button"
+                        title="Move to the very end"
+                        onClick={(e) => (e.stopPropagation(), reorder.toEdge("bottom"))}
+                        className="flex items-center gap-1 rounded-full bg-white/95 px-2 py-0.5 text-[11px] font-medium text-navy shadow hover:bg-white"
+                      >
+                        <ArrowDownToLine className="size-3" /> Last
+                      </button>
+                    </div>
+                  </>
+                )}
+                {target && (
+                  <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-green-500/25 opacity-0 transition-opacity group-hover:opacity-100">
+                    <span className="rounded-full bg-green-600 px-3 py-1 text-xs font-semibold text-white">Click to place</span>
+                  </div>
+                )}
+              </div>
+              <figcaption className="flex items-center justify-end gap-1 p-1.5">
                 <Button
                   type="button"
                   variant="ghost"
                   size="icon"
-                  title="Move later"
-                  disabled={busy || i === items.length - 1}
-                  onClick={() => move(i, 1)}
+                  disabled={busy}
+                  title={m.source === "static" ? "Hide this original" : "Delete"}
+                  className="text-red-600 hover:text-red-700"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    removeItem(i);
+                  }}
                 >
-                  <ArrowRight className="size-4" />
+                  {m.source === "static" ? <EyeOff className="size-4" /> : <Trash2 className="size-4" />}
                 </Button>
-              </div>
-              <Button
-                type="button"
-                variant="ghost"
-                size="icon"
-                disabled={busy}
-                title={m.source === "static" ? "Hide this original" : "Delete"}
-                className="text-red-600 hover:text-red-700"
-                onClick={() => removeItem(i)}
-              >
-                {m.source === "static" ? <EyeOff className="size-4" /> : <Trash2 className="size-4" />}
-              </Button>
-            </figcaption>
-          </figure>
-        ))}
+              </figcaption>
+            </figure>
+          );
+        })}
       </div>
+      {items.length > 1 && <ReorderHelp saveNote="The new order is saved automatically." />}
 
       <DropZone onFiles={up.upload} disabled={up.progress !== null}>
         {up.picker(true)}

@@ -85,6 +85,8 @@ export function ServiceDetailPage({ slug }: { slug: ServiceSlug }) {
             <SectionReveal>
               <div className="overflow-hidden rounded-3xl shadow-lg border-4 border-white">
                 <img
+  decoding="async"
+
                   src={image}
                   alt={`${service.name} exterior cleaning`}
                   className="w-full aspect-[4/3] object-cover"
@@ -137,6 +139,9 @@ export function ServiceDetailPage({ slug }: { slug: ServiceSlug }) {
                     />
                   ) : (
                     <img
+ loading="lazy"
+ decoding="async"
+
                       src={src}
                       alt={COMMERCIAL_GALLERY_ALTS[src] ?? `${service.name} project`}
                       className="w-full aspect-[3/4] object-cover"

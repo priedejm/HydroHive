@@ -366,6 +366,9 @@ function Home() {
               >
                 <div className="aspect-[4/3] overflow-hidden">
                   <img
+ loading="lazy"
+ decoding="async"
+
                     src={s.image}
                     alt={s.name}
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -729,6 +732,9 @@ function Home() {
           <SectionReveal delay={120}>
             <div className="rounded-3xl overflow-hidden shadow-2xl border-4 border-white/40">
               <img
+ loading="lazy"
+ decoding="async"
+
                 src={droneImage}
                 alt={home.drone.imageAlt}
                 className="w-full aspect-[3/4] object-cover"
