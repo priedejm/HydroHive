@@ -4,6 +4,11 @@
  * CSRF guard on top of the SameSite=Strict session cookie).
  */
 
+export type VisitorMonth = { visits: number; visitors: number };
+export type VisitorStats =
+  | { available: false }
+  | { available: true; thisMonth: VisitorMonth; lastMonth: VisitorMonth; updated: string | null };
+
 type ApiResult<T> = { success: true } & T;
 
 export class ApiError extends Error {
@@ -124,6 +129,8 @@ export const api = {
   reorder: (slot: string, order: string[], hidden: string[]) => apiPost("reorder-media.php", { slot, order, hidden }),
   listBackups: () => apiGet<{ backups: { name: string; modified: number; size: number }[] }>("list-backups.php"),
   restoreBackup: (name: string) => apiPost("restore-backup.php", { name }),
+  /** Visitor numbers from the host's AWStats (robots not counted; updated about once a day). */
+  stats: () => apiGet<VisitorStats>("stats.php"),
   upload: apiUpload,
   replaceMedia: apiReplaceMedia,
 };

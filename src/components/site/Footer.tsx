@@ -11,6 +11,8 @@ import {
 } from "@/lib/site";
 import { useContent, useImage } from "@/cms/SiteData";
 import { safeHref } from "@/cms/SmartLink";
+import { photoAlt, toneClass } from "@/cms/photo";
+import { cn } from "@/lib/utils";
 import { telHref } from "@/cms/Rich";
 import { contactInfo } from "@/content/defaults";
 
@@ -29,7 +31,7 @@ export function Footer() {
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-5">
           <div className="sm:col-span-2 lg:col-span-1">
             <div className="rounded-3xl bg-cream p-5 inline-block overflow-visible">
-              <img src={wordmark} alt={contact.name} className="h-28 sm:h-32 w-auto" />
+              <img src={wordmark} alt={photoAlt(content.site.photos.footerLogo, contact.name)} className={cn("h-28 sm:h-32 w-auto", toneClass(content.site.photos.footerLogo))} />
             </div>
             <p className="mt-5 text-base text-primary-foreground/70 max-w-xs">
               {f.blurb}

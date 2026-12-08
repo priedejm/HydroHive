@@ -7,6 +7,14 @@ type SlotBase = {
   label: string;
   /** Shown under the label in the admin, e.g. recommended size. */
   hint?: string;
+  /**
+   * Content path of this photo's display options ("How it looks on the site"),
+   * e.g. "home.photos.drone". Which choices the admin offers follows the keys
+   * stored there (see src/cms/photo.ts).
+   */
+  settings?: string;
+  /** The photo's frame on the site, for the admin preview (a Tailwind aspect class). Omit for natural shape. */
+  frame?: string;
 };
 
 export type SlotDef =

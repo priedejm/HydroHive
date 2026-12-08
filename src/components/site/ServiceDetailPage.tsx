@@ -20,6 +20,7 @@ import { isVideoUrl } from "@/cms/compose";
 import { telHref } from "@/cms/Rich";
 import { COMMERCIAL_GALLERY_ALTS } from "@/content/media";
 import { cn } from "@/lib/utils";
+import { photoAlt, photoClass, photoWidth } from "@/cms/photo";
 
 export function ServiceDetailPage({ slug }: { slug: ServiceSlug }) {
   const all = useContent();
@@ -32,6 +33,8 @@ export function ServiceDetailPage({ slug }: { slug: ServiceSlug }) {
   const { nav } = all.site.header;
   const locations = LOCATION_ROUTES.map((r) => ({ slug: r.slug, name: all[LOCATION_PAGE[r.slug]].about.name }));
   const isDrone = slug === "drone-cleaning";
+  const look = page.photos.main;
+  const galleryLook = page.photos.gallery;
 
   return (
     <div>
@@ -83,13 +86,13 @@ export function ServiceDetailPage({ slug }: { slug: ServiceSlug }) {
         <section className={cn("rounded-3xl overflow-hidden", isDrone && "bg-gold p-6 sm:p-10")}>
           <div className="grid gap-10 items-center md:grid-cols-2">
             <SectionReveal>
-              <div className="overflow-hidden rounded-3xl shadow-lg border-4 border-white">
+              <div className={cn("mx-auto overflow-hidden rounded-3xl shadow-lg border-4 border-white", photoWidth(look.size))}>
                 <img
   decoding="async"
 
                   src={image}
-                  alt={`${service.name} exterior cleaning`}
-                  className="w-full aspect-[4/3] object-cover"
+                  alt={photoAlt(look, `${service.name} exterior cleaning`)}
+                  className={photoClass(look, "w-full aspect-[4/3]")}
                 />
               </div>
             </SectionReveal>
@@ -135,7 +138,7 @@ export function ServiceDetailPage({ slug }: { slug: ServiceSlug }) {
                       playsInline
                       preload="metadata"
                       aria-label={`${service.name} project video`}
-                      className="w-full aspect-[3/4] object-cover bg-navy"
+                      className={cn(photoClass(galleryLook, "w-full aspect-[3/4]"), "bg-navy")}
                     />
                   ) : (
                     <img
@@ -144,7 +147,7 @@ export function ServiceDetailPage({ slug }: { slug: ServiceSlug }) {
 
                       src={src}
                       alt={COMMERCIAL_GALLERY_ALTS[src] ?? `${service.name} project`}
-                      className="w-full aspect-[3/4] object-cover"
+                      className={photoClass(galleryLook, "w-full aspect-[3/4]")}
                     />
                   )}
                 </div>

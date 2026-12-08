@@ -8,6 +8,8 @@ import { ReviewsSection } from "@/components/site/ReviewsSection";
 import { HeroEstimateForm } from "@/components/site/HeroEstimateForm";
 import { getServicePath, type ServiceSlug } from "@/lib/site";
 import { useContent, useImage, resolveImage } from "@/cms/SiteData";
+import { photoAlt, photoClass, photoWidth } from "@/cms/photo";
+import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -44,6 +46,7 @@ function Home() {
     slug: key as ServiceSlug,
     ...content[key].about,
     image: teaserImgs[key],
+    look: home.photos[key],
   }));
   // Reuses the gallery's first 3 before/after pairs so editing (or adding /
   // removing) a project in the gallery updates this strip too.
@@ -370,8 +373,8 @@ function Home() {
  decoding="async"
 
                     src={s.image}
-                    alt={s.name}
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    alt={photoAlt(s.look, s.name)}
+                    className={photoClass(s.look, "h-full w-full transition-transform duration-500 group-hover:scale-105")}
                   />
                 </div>
                 <div className="p-6">
@@ -413,6 +416,8 @@ function Home() {
                 before={resolveImage(p.before.photo)}
                 after={resolveImage(p.after.photo)}
                 alt={p.label}
+                beforeLook={p.before}
+                afterLook={p.after}
               />
             </SectionReveal>
           ))}
@@ -730,14 +735,14 @@ function Home() {
             </div>
           </SectionReveal>
           <SectionReveal delay={120}>
-            <div className="rounded-3xl overflow-hidden shadow-2xl border-4 border-white/40">
+            <div className={cn("mx-auto rounded-3xl overflow-hidden shadow-2xl border-4 border-white/40", photoWidth(home.photos.drone.size))}>
               <img
  loading="lazy"
  decoding="async"
 
                 src={droneImage}
-                alt={home.drone.imageAlt}
-                className="w-full aspect-[3/4] object-cover"
+                alt={photoAlt(home.photos.drone, home.drone.imageAlt)}
+                className={photoClass(home.photos.drone, "w-full aspect-[3/4]")}
               />
             </div>
           </SectionReveal>

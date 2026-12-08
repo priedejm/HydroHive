@@ -1,16 +1,22 @@
 import { useCallback, useRef, useState, type PointerEvent } from "react";
 import { cn } from "@/lib/utils";
+import { photoAlt, photoClass, type PhotoOptions } from "@/cms/photo";
 
 export function BeforeAfterSlider({
   before,
   after,
   alt,
   className,
+  beforeLook,
+  afterLook,
 }: {
   before: string;
   after: string;
   alt: string;
   className?: string;
+  /** Display options of each picture (colour, fit, focus, description). */
+  beforeLook?: PhotoOptions;
+  afterLook?: PhotoOptions;
 }) {
   const [pos, setPos] = useState(50);
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -24,8 +30,18 @@ export function BeforeAfterSlider({
     setPos(Math.max(0, Math.min(100, p)));
   }, []);
 
+  // Touch: `touch-action: pan-y` lets the browser keep vertical swipes (page scroll) and
+  // hands us only sideways ones, so the slider never traps scrolling. A touch that
+  // turns into a scroll gets pointercancel, so the slider doesn't jump when a
+  // scroll starts on it; a plain tap still moves the divider.
+  const touchStart = useRef<{ x: number; moved: boolean } | null>(null);
+
   const onPointerDown = useCallback(
     (e: PointerEvent<HTMLDivElement>) => {
+      if (e.pointerType === "touch") {
+        touchStart.current = { x: e.clientX, moved: false };
+        return;
+      }
       dragging.current = true;
       e.currentTarget.setPointerCapture?.(e.pointerId);
       setFromClientX(e.clientX);
@@ -36,6 +52,13 @@ export function BeforeAfterSlider({
 
   const onPointerMove = useCallback(
     (e: PointerEvent<HTMLDivElement>) => {
+      const t = touchStart.current;
+      if (e.pointerType === "touch" && t) {
+        if (!t.moved && Math.abs(e.clientX - t.x) < 4) return;
+        t.moved = true;
+        setFromClientX(e.clientX);
+        return;
+      }
       if (!dragging.current) return;
       setFromClientX(e.clientX);
       e.preventDefault();
@@ -43,7 +66,18 @@ export function BeforeAfterSlider({
     [setFromClientX],
   );
 
+  const onPointerUp = useCallback(
+    (e: PointerEvent<HTMLDivElement>) => {
+      const t = touchStart.current;
+      if (e.pointerType === "touch" && t && !t.moved) setFromClientX(e.clientX); // tap
+      touchStart.current = null;
+      dragging.current = false;
+    },
+    [setFromClientX],
+  );
+
   const stopDragging = useCallback(() => {
+    touchStart.current = null;
     dragging.current = false;
   }, []);
 
@@ -51,19 +85,19 @@ export function BeforeAfterSlider({
     <div
       ref={wrapRef}
       className={cn(
-        "relative aspect-[3/4] w-full select-none overflow-hidden rounded-2xl border-2 border-dashed border-navy/20 bg-muted touch-none",
+        "relative aspect-[3/4] w-full select-none overflow-hidden rounded-2xl border-2 border-dashed border-navy/20 bg-muted touch-pan-y",
         className,
       )}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
-      onPointerUp={stopDragging}
+      onPointerUp={onPointerUp}
       onPointerCancel={stopDragging}
       onContextMenu={(e) => e.preventDefault()}
     >
       <img
         src={after}
-        alt={`${alt} - after`}
-        className="absolute inset-0 h-full w-full object-cover"
+        alt={photoAlt(afterLook, `${alt} - after`)}
+        className={photoClass(afterLook, "absolute inset-0 h-full w-full")}
         draggable={false}
  loading="lazy"
  decoding="async"
@@ -71,8 +105,8 @@ export function BeforeAfterSlider({
       />
       <img
         src={before}
-        alt={`${alt} - before`}
-        className="absolute inset-0 h-full w-full object-cover"
+        alt={photoAlt(beforeLook, `${alt} - before`)}
+        className={photoClass(beforeLook, "absolute inset-0 h-full w-full")}
         style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}
         draggable={false}
  loading="lazy"

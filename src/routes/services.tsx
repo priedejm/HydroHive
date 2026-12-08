@@ -13,6 +13,7 @@ import {
 import { useContent, useImage } from "@/cms/SiteData";
 import { buildBreadcrumbSchema, jsonLdScript } from "@/lib/schema";
 import { cn } from "@/lib/utils";
+import { photoAlt, photoClass, photoWidth } from "@/cms/photo";
 
 export const Route = createFileRoute("/services")({
   head: () => ({
@@ -54,7 +55,7 @@ function ServicesPage() {
   };
   const services = SERVICE_ROUTES.map((r) => {
     const key = SERVICE_PAGE[r.slug];
-    return { slug: r.slug, ...all[key].about, bullets: all[key].included.bullets, image: images[key] };
+    return { slug: r.slug, ...all[key].about, bullets: all[key].included.bullets, image: images[key], look: all[key].photos.main };
   });
   const locations = LOCATION_ROUTES.map((r) => ({ slug: r.slug, name: all[LOCATION_PAGE[r.slug]].about.name }));
   return (
@@ -100,14 +101,14 @@ function ServicesPage() {
                 )}
               >
                 <SectionReveal>
-                  <div className="overflow-hidden rounded-3xl shadow-lg border-4 border-white">
+                  <div className={cn("mx-auto overflow-hidden rounded-3xl shadow-lg border-4 border-white", photoWidth(s.look.size))}>
                     <img
  loading="lazy"
  decoding="async"
 
                       src={s.image}
-                      alt={s.name}
-                      className="w-full aspect-[4/3] object-cover"
+                      alt={photoAlt(s.look, s.name)}
+                      className={photoClass(s.look, "w-full aspect-[4/3]")}
                     />
                   </div>
                 </SectionReveal>

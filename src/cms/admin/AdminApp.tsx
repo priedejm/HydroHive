@@ -23,14 +23,15 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { api, ApiError } from "../api";
+import { api, ApiError, type VisitorStats } from "../api";
 import { fetchSiteData } from "../SiteData";
 import { composeSingle } from "../compose";
 import { isPlainObject, mergeContent } from "../merge";
 import { sectionLabel, type LabelConfig, type PageDef } from "../labels-core";
 import type { ServerSlot, SlotDef } from "../types";
 import { FieldEditor, ObjectFields, type EditorCtx } from "./FieldEditor";
-import { MediaManager, SlotCard, slotsForPage } from "./MediaManager";
+import { MediaManager, SlotCard, slotsForPage, type LookFor } from "./MediaManager";
+import { getAt, setAt, withoutPhotoKeys } from "../photo";
 import { ShrinkPhotos } from "./ShrinkPhotos";
 
 export type AdminConfig = {
@@ -319,7 +320,22 @@ function Dashboard({ config, onLogout }: { config: AdminConfig; onLogout: () => 
     onLogout();
   };
 
-  const ctx: EditorCtx = { cfg: labels, resolveImage: config.resolveImage };
+  const ctx: EditorCtx = {
+    cfg: labels,
+    resolveImage: config.resolveImage,
+    saved: (path) => path.reduce<unknown>((o, k) => (o !== null && typeof o === "object" ? (o as Obj)[k as string] : undefined), saved),
+  };
+  // A photo slot's display options live in the content (MEDIA_SLOTS[id].settings), so they go through Save.
+  const look: LookFor = (settings) => {
+    const value = getAt(draft, settings);
+    if (!isPlainObject(value)) return undefined;
+    return { value, saved: getAt(saved, settings), onChange: (next) => setDraft((d) => setAt(d, settings, next)) };
+  };
+  const saveBar = (
+    <Button onClick={save} disabled={!dirty || saving} className={ACCENT_BTN}>
+      <Save className="size-4" /> {saving ? "Saving..." : "Save changes"}
+    </Button>
+  );
   const contentPages = labels.pages.filter((p) => p.path);
   const sitePage = labels.pages.find((p) => !p.path);
   const status = (key: string) => ({
@@ -460,12 +476,13 @@ function Dashboard({ config, onLogout }: { config: AdminConfig; onLogout: () => 
             />
           ) : view.kind === "media" ? (
             <>
-              <PageHeader eyebrow="Manage" title="Photos & videos">
-                Photos and videos change on the site as soon as you upload - no Save needed. Photos that belong to a piece
-                of text (like a photo beside a paragraph) are changed with that text on its page.
+              <PageHeader eyebrow="Manage" title="Photos & videos" actions={saveBar}>
+                New photos and videos go live as soon as you upload - no Save needed. The "How it looks on the site"
+                settings under each photo (color, size, fit and so on) only go live when you press Save changes. Photos that
+                belong to a piece of text (like a team member's photo) are changed with that text on its page.
               </PageHeader>
               <ShrinkPhotos media={media} content={saved} />
-              <MediaManager slots={config.slots} media={media} refresh={() => load(false)} />
+              <MediaManager slots={config.slots} media={media} refresh={() => load(false)} look={look} />
             </>
           ) : view.kind === "history" ? (
             <HistoryView
@@ -487,6 +504,7 @@ function Dashboard({ config, onLogout }: { config: AdminConfig; onLogout: () => 
               media={media}
               refreshMedia={() => load(false)}
               ctx={ctx}
+              look={look}
               dirty={dirty}
               saving={saving}
               save={save}
@@ -607,6 +625,8 @@ function Overview({
         </div>
       </section>
 
+      <VisitorsSection />
+
       <section>
         <h2 className="mb-4 font-serif text-2xl text-navy">On your website</h2>
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
@@ -653,6 +673,61 @@ function Overview({
   );
 }
 
+/** Visitor numbers from the web host's statistics (AWStats). Quiet when they can't be read - never an error. */
+function VisitorsSection() {
+  const [stats, setStats] = useState<VisitorStats | null | "none">(null);
+  useEffect(() => {
+    let alive = true;
+    api
+      .stats()
+      .then((s) => alive && setStats(s))
+      .catch(() => alive && setStats("none"));
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  const fmt = (n: number) => n.toLocaleString();
+  let body: ReactNode;
+  if (stats === null) body = <p className="text-sm text-navy/45">Loading visitor numbers...</p>;
+  else if (stats === "none" || !stats.available)
+    body = <p className="text-sm text-navy/45">Visitor numbers aren't available yet. They appear here once your web host has counted some visits.</p>;
+  else {
+    const boxes = [
+      { label: "Visitors this month", value: stats.thisMonth.visitors, note: "Different people who came to the site" },
+      { label: "Visits this month", value: stats.thisMonth.visits, note: "Times the site was opened - one person can visit more than once" },
+      { label: "Visitors last month", value: stats.lastMonth.visitors, note: "Different people, all of last month" },
+      { label: "Visits last month", value: stats.lastMonth.visits, note: "Times the site was opened last month" },
+    ];
+    const updated = stats.updated ? new Date(stats.updated) : null;
+    body = (
+      <>
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+          {boxes.map((b) => (
+            <div key={b.label} className={`border-t-[3px] border-t-[color:var(--cms-accent)] p-5 ${CARD}`}>
+              <span className="text-xs font-medium text-navy/50">{b.label}</span>
+              <p className="mt-3 font-serif text-4xl text-navy">{fmt(b.value)}</p>
+              <p className="mt-2 text-xs text-navy/50">{b.note}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-3 text-xs text-navy/45">
+          These numbers come from your web host and update about once a day. Search engine robots aren't counted.
+          {updated && !Number.isNaN(updated.getTime())
+            ? ` Last updated ${updated.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" })}.`
+            : ""}
+        </p>
+      </>
+    );
+  }
+  return (
+    <section>
+      <h2 className="mb-4 font-serif text-2xl text-navy">Visitors</h2>
+      {body}
+    </section>
+  );
+}
+
 function StatusPill({ unsaved, edited }: { unsaved: boolean; edited: boolean }) {
   if (unsaved)
     return (
@@ -676,6 +751,7 @@ function PageEditor({
   media,
   refreshMedia,
   ctx,
+  look,
   dirty,
   saving,
   save,
@@ -688,6 +764,7 @@ function PageEditor({
   media: Record<string, ServerSlot>;
   refreshMedia: () => Promise<void>;
   ctx: EditorCtx;
+  look: LookFor;
   dirty: boolean;
   saving: boolean;
   save: () => void;
@@ -696,7 +773,10 @@ function PageEditor({
   const savedVal = (saved[page.key] ?? {}) as Obj;
   const def = (config.defaults[page.key] ?? {}) as Obj;
   const setPage = (v: unknown) => setDraft((d) => ({ ...d, [page.key]: v }));
-  const sections = Object.keys(value);
+  // The `photos` section is edited in the photo panels below, not as text.
+  const sections = Object.keys(value).filter((s) => s !== "photos");
+  // Section badges only compare the text; photo options show their own "Unsaved" note.
+  const textOf = (sec: string, v: unknown) => JSON.stringify(withoutPhotoKeys(v, `${page.key}.${sec}`, config.labels.hidden));
   const pageDirty = !same(value, savedVal);
   const pageSlots = slotsForPage(config.slots, page.label);
 
@@ -726,8 +806,8 @@ function PageEditor({
         {sections.map((sec) => {
           const secVal = value[sec];
           const secDef = def[sec];
-          const unsaved = !same(secVal, savedVal[sec]);
-          const edited = !same(secVal, secDef);
+          const unsaved = textOf(sec, secVal) !== textOf(sec, savedVal[sec]);
+          const edited = textOf(sec, secVal) !== textOf(sec, secDef);
           return (
             <details key={sec} className={`group ${CARD}`}>
               <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-6 py-5 [&::-webkit-details-marker]:hidden">
@@ -775,10 +855,13 @@ function PageEditor({
       {pageSlots.length > 0 && (
         <section className="mt-12">
           <h2 className="font-serif text-2xl text-navy">Photos &amp; videos on this page</h2>
-          <p className="mb-4 mt-1 text-sm text-navy/60">These change on the site as soon as you upload - no Save needed.</p>
+          <p className="mb-4 mt-1 text-sm text-navy/60">
+            New uploads go live straight away - no Save needed. The "How it looks on the site" settings go live when you press
+            Save changes.
+          </p>
           <div className="space-y-4">
             {pageSlots.map(([id, d]) => (
-              <SlotCard key={id} id={id} def={d} server={media[id]} refresh={refreshMedia} />
+              <SlotCard key={id} id={id} def={d} server={media[id]} refresh={refreshMedia} look={look} />
             ))}
           </div>
         </section>

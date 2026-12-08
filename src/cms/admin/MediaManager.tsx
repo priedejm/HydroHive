@@ -8,6 +8,7 @@ import type { ServerSlot, SlotDef } from "../types";
 import { canOptimizeVideo, optimizeVideo } from "./optimizeVideo";
 import { optimizeImage } from "./optimizeImage";
 import { ReorderBar, ReorderHelp, useClickReorder } from "./reorder";
+import { PhotoLook } from "./PhotoLook";
 
 const IMAGE_ACCEPT = "image/jpeg,image/png,image/webp,image/gif";
 const VIDEO_ACCEPT = "video/mp4,video/webm,video/quicktime,.mp4,.m4v,.mov,.webm";
@@ -15,10 +16,14 @@ const MAX_IMAGE_MB = 15;
 const MAX_VIDEO_MB = 140;
 const ACCENT_BTN = "bg-[color:var(--cms-accent)] text-white hover:bg-[color:var(--cms-accent)] hover:brightness-110";
 
+/** Display options of a slot's photo(s), by settings path ("home.photos.drone"). */
+export type LookFor = (settings: string) => { value: Record<string, unknown>; saved: unknown; onChange: (next: Record<string, unknown>) => void } | undefined;
+
 type Props = {
   slots: Record<string, SlotDef>;
   media: Record<string, ServerSlot>;
   refresh: () => Promise<void>;
+  look?: LookFor;
 };
 
 /** Slots that belong on a page's editor (slot group "Home" matches page "Home", "Site-wide" matches "Site-wide & Contact Info"). */
@@ -26,7 +31,7 @@ export function slotsForPage(slots: Record<string, SlotDef>, pageLabel: string):
   return Object.entries(slots).filter(([, d]) => d.group === pageLabel || pageLabel.startsWith(d.group));
 }
 
-export function MediaManager({ slots, media, refresh }: Props) {
+export function MediaManager({ slots, media, refresh, look }: Props) {
   const groups = new Map<string, [string, SlotDef][]>();
   for (const [id, def] of Object.entries(slots)) {
     const g = groups.get(def.group) ?? [];
@@ -40,7 +45,7 @@ export function MediaManager({ slots, media, refresh }: Props) {
           <h2 className="mb-4 font-serif text-2xl text-navy">{group}</h2>
           <div className="space-y-4">
             {items.map(([id, def]) => (
-              <SlotCard key={id} id={id} def={def} server={media[id]} refresh={refresh} />
+              <SlotCard key={id} id={id} def={def} server={media[id]} refresh={refresh} look={look} />
             ))}
           </div>
         </section>
@@ -163,7 +168,25 @@ function useUploader(slot: string, kind: UploadKind, refresh: () => Promise<void
   return { progress, label, open: () => input.current?.click(), picker, upload, errorNote };
 }
 
-export function SlotCard({ id, def, server, refresh }: { id: string; def: SlotDef; server?: ServerSlot; refresh: () => Promise<void> }) {
+export function SlotCard({
+  id,
+  def,
+  server,
+  refresh,
+  look,
+}: {
+  id: string;
+  def: SlotDef;
+  server?: ServerSlot;
+  refresh: () => Promise<void>;
+  look?: LookFor;
+}) {
+  const l = def.settings ? look?.(def.settings) : undefined;
+  let url = "";
+  if (l) {
+    if (def.type === "single") url = composeSingle(def, server).url;
+    else if (def.type === "list") url = composeList(def, server).find((m) => !isVideoUrl(m.url))?.url ?? "";
+  }
   return (
     <div className="rounded-2xl border border-navy/10 bg-white p-6 shadow-sm">
       <div className="mb-4">
@@ -175,6 +198,7 @@ export function SlotCard({ id, def, server, refresh }: { id: string; def: SlotDe
       ) : (
         <SingleSlot id={id} def={def} server={server} refresh={refresh} />
       )}
+      {l && <PhotoLook value={l.value} saved={l.saved} onChange={l.onChange} url={url} frame={def.frame} gallery={def.type === "list"} />}
     </div>
   );
 }

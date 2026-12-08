@@ -16,6 +16,7 @@ import {
 } from "@/lib/site";
 import { useContent, useImage } from "@/cms/SiteData";
 import { safeHref } from "@/cms/SmartLink";
+import { photoAlt, toneClass } from "@/cms/photo";
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -62,7 +63,7 @@ export function Header() {
           className="flex items-center gap-2 shrink-0"
           aria-label={`${contact.name} home`}
         >
-          <img src={logo} alt={contact.name} className="h-12 w-auto sm:h-14" />
+          <img src={logo} alt={photoAlt(content.site.photos.headerLogo, contact.name)} className={cn("h-12 w-auto sm:h-14", toneClass(content.site.photos.headerLogo))} />
         </Link>
 
         <nav className="hidden lg:flex items-center justify-center gap-1">
@@ -204,7 +205,7 @@ export function Header() {
             <SheetContent side="right" className="w-[85%] max-w-sm bg-cream p-0 overflow-y-auto">
               <SheetTitle className="sr-only">Navigation</SheetTitle>
               <div className="flex items-center p-4 border-b border-border">
-                <img src={logo} alt="" className="h-10 w-auto" />
+                <img src={logo} alt="" className={cn("h-10 w-auto", toneClass(content.site.photos.headerLogo))} />
               </div>
               <div className="flex flex-col p-4">
                 {NAV.map((item) => {

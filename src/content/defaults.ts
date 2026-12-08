@@ -14,6 +14,21 @@
  * SEO titles/descriptions are NOT here - they stay in each route's head().
  */
 
+/*
+ * Photo display options ("How it looks on the site" in the admin; see src/cms/photo.ts).
+ * Every default reproduces the original look. Blank values ("" / false) also mean
+ * the original look, because list items saved before a key existed load it blank.
+ */
+const LOGO = { blackAndWhite: false, alt: "" };
+/** Photo whose frame is fixed by the layout (no size choice). */
+const CARD_PHOTO = { blackAndWhite: false, showWholePhoto: false, focus: "middle", alt: "" };
+/** Photo with its own column: size = width inside that column. */
+const MAIN_PHOTO = { blackAndWhite: false, size: "full", showWholePhoto: false, focus: "middle", alt: "" };
+/** One setting for a whole gallery (each item keeps its automatic description). */
+const GALLERY_PHOTOS = { blackAndWhite: false, showWholePhoto: false, focus: "middle" };
+/** Photo inside a text record (blank focus = middle). */
+const RECORD_PHOTO = { blackAndWhite: false, showWholePhoto: false, focus: "", alt: "" };
+
 export const DEFAULTS = {
   site: {
     contact: {
@@ -102,6 +117,10 @@ export const DEFAULTS = {
       doneText:
         "Thanks for reaching out. Someone from the Hive will be in touch within 24 hours to lock in your free estimate.",
       again: "Submit another",
+    },
+    photos: {
+      headerLogo: { ...LOGO },
+      footerLogo: { ...LOGO },
     },
   },
 
@@ -326,6 +345,12 @@ export const DEFAULTS = {
       sub: "Free estimates. Fast quotes. We serve Charleston, SC and the Lowcountry.",
       cta: "Get your free estimate",
     },
+    photos: {
+      residential: { ...CARD_PHOTO },
+      commercial: { ...CARD_PHOTO },
+      dock: { ...CARD_PHOTO },
+      drone: { ...MAIN_PHOTO },
+    },
   },
 
   services: {
@@ -396,6 +421,10 @@ export const DEFAULTS = {
       title: "Ready for residential that's done right?",
       sub: "Free estimates. Fast quotes. Fully insured.",
     },
+    photos: {
+      main: { ...MAIN_PHOTO },
+      gallery: { ...GALLERY_PHOTOS },
+    },
   },
 
   commercial: {
@@ -451,6 +480,10 @@ export const DEFAULTS = {
       title: "Ready for commercial that's done right?",
       sub: "Free estimates. Fast quotes. Fully insured.",
     },
+    photos: {
+      main: { ...MAIN_PHOTO },
+      gallery: { ...GALLERY_PHOTOS },
+    },
   },
 
   dock: {
@@ -504,6 +537,10 @@ export const DEFAULTS = {
     finalCta: {
       title: "Ready for docks that's done right?",
       sub: "Free estimates. Fast quotes. Fully insured.",
+    },
+    photos: {
+      main: { ...MAIN_PHOTO },
+      gallery: { ...GALLERY_PHOTOS },
     },
   },
 
@@ -559,6 +596,10 @@ export const DEFAULTS = {
     finalCta: {
       title: "Ready for drone cleaning that's done right?",
       sub: "Free estimates. Fast quotes. Fully insured.",
+    },
+    photos: {
+      main: { ...MAIN_PHOTO },
+      gallery: { ...GALLERY_PHOTOS },
     },
   },
 
@@ -795,38 +836,38 @@ export const DEFAULTS = {
       items: [
         {
           label: "Deck & Siding Soft Wash",
-          before: { photo: "static:before1" },
-          after: { photo: "static:after1" },
+          before: { photo: "static:before1", ...RECORD_PHOTO },
+          after: { photo: "static:after1", ...RECORD_PHOTO },
         },
         {
           label: "Home Exterior & Walkway",
-          before: { photo: "static:before2" },
-          after: { photo: "static:after2" },
+          before: { photo: "static:before2", ...RECORD_PHOTO },
+          after: { photo: "static:after2", ...RECORD_PHOTO },
         },
         {
           label: "Roof & Deck Restoration",
-          before: { photo: "static:before3" },
-          after: { photo: "static:after3" },
+          before: { photo: "static:before3", ...RECORD_PHOTO },
+          after: { photo: "static:after3", ...RECORD_PHOTO },
         },
         {
           label: "Pool Deck & Pavers",
-          before: { photo: "static:before4" },
-          after: { photo: "static:after4" },
+          before: { photo: "static:before4", ...RECORD_PHOTO },
+          after: { photo: "static:after4", ...RECORD_PHOTO },
         },
         {
           label: "Chimney & AC Pad Soft Wash",
-          before: { photo: "static:chimneyBefore" },
-          after: { photo: "static:chimneyAfter" },
+          before: { photo: "static:chimneyBefore", ...RECORD_PHOTO },
+          after: { photo: "static:chimneyAfter", ...RECORD_PHOTO },
         },
         {
           label: "Brick Edging Cleaning",
-          before: { photo: "static:edgingBefore" },
-          after: { photo: "static:edgingAfter" },
+          before: { photo: "static:edgingBefore", ...RECORD_PHOTO },
+          after: { photo: "static:edgingAfter", ...RECORD_PHOTO },
         },
         {
           label: "Porch & Steps Cleaning",
-          before: { photo: "static:porchBefore" },
-          after: { photo: "static:porchAfter" },
+          before: { photo: "static:porchBefore", ...RECORD_PHOTO },
+          after: { photo: "static:porchAfter", ...RECORD_PHOTO },
         },
       ],
     },
@@ -844,6 +885,9 @@ export const DEFAULTS = {
           first: "Ben",
           role: "Operations · Engineer",
           photo: "static:ben",
+          blackAndWhite: false,
+          size: "",
+          alt: "",
           bio: [
             "Ben is the engineer of the group (Clemson class of 2024). But before college and all the way through it, he was working in the service industry.",
             "Eight years of experience will teach you that the technical fix is only half the job - the other half is the person standing in front of you.",
@@ -854,6 +898,9 @@ export const DEFAULTS = {
           first: "Nate",
           role: "Field · Lacrosse alum",
           photo: "static:nate",
+          blackAndWhite: false,
+          size: "",
+          alt: "",
           bio: [
             "Nate is one of five kids. He grew up on a horse farm in Maryland - his family means everything to him.",
             "Nate played college lacrosse for Bill Tierney at the University of Denver. His older brother Henry played at Notre Dame and his little brother Ben plays for Ohio State. Cousins scattered across Duke, Princeton, Maryland, Georgetown, Navy, Lehigh, Towson, Dartmouth, and High Point.",
@@ -866,6 +913,9 @@ export const DEFAULTS = {
       title: "Our story",
       body: "Hydro Hive was founded in 2025 by a small crew who believed Charleston deserved better exterior cleaning - the kind where somebody shows up on time, does the work right, and stands behind it. Locally owned. Locally run. That's it. That's the promise.",
       cta: "Work with the Hive",
+    },
+    photos: {
+      hero: { ...MAIN_PHOTO, focus: "bottom" },
     },
   },
 

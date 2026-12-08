@@ -10,11 +10,15 @@ import { blankOf, isPlainObject } from "../merge";
 import { api } from "../api";
 import { optimizeImage } from "./optimizeImage";
 import { ReorderBar, ReorderHelp, useClickReorder } from "./reorder";
-import { fieldHint, fieldLabel, isLong, itemNoun, type LabelConfig, type Path } from "../labels-core";
+import { fieldHint, fieldLabel, isLong, itemNoun, normPath, type LabelConfig, type Path } from "../labels-core";
+import { isHiddenKey, isPhotoRecord } from "../photo";
+import { PhotoLook } from "./PhotoLook";
 
 export type EditorCtx = {
   cfg: LabelConfig;
   resolveImage: (value: string) => string;
+  /** The last saved value at a content path (for the photo panel's "Unsaved" note). */
+  saved?: (path: Path) => unknown;
 };
 
 type Props = {
@@ -137,18 +141,34 @@ export function ObjectFields({
   onChange: (v: unknown) => void;
   ctx: EditorCtx;
 }) {
+  // A record holding a photo plus its display options ({ photo, blackAndWhite, ... }):
+  // the options are edited in the photo panel, not as plain fields.
+  const record = isPhotoRecord(value);
+  const base = normPath(path);
   return (
     <div className="grid gap-5 md:grid-cols-2">
-      {Object.keys(value).map((k) => {
-        const v = value[k];
-        // Short one-line fields sit side by side; everything else takes the full width.
-        const half = typeof v === "number" || (typeof v === "string" && k !== "photo" && !isLong(ctx.cfg, [...path, k], def[k], v));
-        return (
-          <div key={k} className={half ? "min-w-0" : "min-w-0 md:col-span-2"}>
-            <FieldEditor path={[...path, k]} value={v} def={def[k]} onChange={(nv) => onChange({ ...value, [k]: nv })} ctx={ctx} />
-          </div>
-        );
-      })}
+      {Object.keys(value)
+        .filter((k) => !isHiddenKey(k, base ? `${base}.${k}` : k, path.length, record, ctx.cfg.hidden))
+        .map((k) => {
+          const v = value[k];
+          // Short one-line fields sit side by side; everything else takes the full width.
+          const half = typeof v === "number" || (typeof v === "string" && k !== "photo" && !isLong(ctx.cfg, [...path, k], def[k], v));
+          const url = record && k === "photo" && typeof v === "string" ? ctx.resolveImage(v) : "";
+          return (
+            <div key={k} className={half ? "min-w-0" : "min-w-0 md:col-span-2"}>
+              <FieldEditor path={[...path, k]} value={v} def={def[k]} onChange={(nv) => onChange({ ...value, [k]: nv })} ctx={ctx} />
+              {url && (
+                <PhotoLook
+                  value={value}
+                  saved={ctx.saved?.(path)}
+                  onChange={(next) => onChange(next)}
+                  url={url}
+                  frame={ctx.cfg.photoFrames?.[base]}
+                />
+              )}
+            </div>
+          );
+        })}
     </div>
   );
 }

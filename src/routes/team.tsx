@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { SectionReveal } from "@/components/site/SectionReveal";
 import { cn } from "@/lib/utils";
 import { useContent, useImage, resolveImage } from "@/cms/SiteData";
+import { photoAlt, photoClass, photoWidth, portraitHeight, toneClass } from "@/cms/photo";
 import { contactInfo } from "@/content/defaults";
 
 export const Route = createFileRoute("/team")({
@@ -30,6 +31,7 @@ function TeamPage() {
   const content = useContent();
   const team = content.team;
   const heroImage = useImage("team-hero");
+  const heroLook = team.photos.hero;
   const { contact } = content.site;
 
   return (
@@ -52,13 +54,13 @@ function TeamPage() {
         </div>
         <SectionReveal delay={120}>
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 pb-16">
-            <div className="overflow-hidden rounded-3xl shadow-lg border-4 border-white">
+            <div className={cn("mx-auto overflow-hidden rounded-3xl shadow-lg border-4 border-white", photoWidth(heroLook.size))}>
               <img
   decoding="async"
 
                 src={heroImage}
-                alt="The Hive crew on site"
-                className="w-full aspect-[4/3] object-cover object-bottom"
+                alt={photoAlt(heroLook, "The Hive crew on site")}
+                className={photoClass(heroLook, "w-full aspect-[4/3]", "bottom")}
               />
             </div>
           </div>
@@ -68,26 +70,33 @@ function TeamPage() {
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 space-y-20">
         {team.members.items.map((m, i) => {
           const reverse = i % 2 === 1;
+          const photo = resolveImage(m.photo);
           return (
             <SectionReveal key={i}>
               <div
                 className={cn(
-                  "grid gap-10 md:grid-cols-[minmax(0,340px)_1fr] items-center",
-                  reverse && "md:grid-cols-[1fr_minmax(0,340px)] md:[&>*:first-child]:order-2",
+                  "grid gap-10 items-center",
+                  photo
+                    ? cn(
+                        "md:grid-cols-[minmax(0,340px)_1fr]",
+                        reverse && "md:grid-cols-[1fr_minmax(0,340px)] md:[&>*:first-child]:order-2",
+                      )
+                    : "mx-auto max-w-3xl",
                 )}
               >
+                {/* Photo is optional: without one, the text takes the whole row. */}
+                {photo && (
                 <div className="mx-auto">
-                  {resolveImage(m.photo) && (
                     <img
  loading="lazy"
  decoding="async"
 
-                      src={resolveImage(m.photo)}
-                      alt={`${m.first} - Hydro Hive crew`}
-                      className="h-80 w-auto object-contain"
+                      src={photo}
+                      alt={photoAlt(m, `${m.first} - Hydro Hive crew`)}
+                      className={cn(portraitHeight(m.size), "w-auto object-contain", toneClass(m))}
                     />
-                  )}
                 </div>
+                )}
 
                 <div>
                   <span className="text-xs font-bold uppercase tracking-widest text-gold">

@@ -144,8 +144,17 @@ export const LABELS: LabelConfig = {
     "home.reviews.items": "The first three reviews also appear on every service-area page.",
     "home.services": "Card names and descriptions come from each service page (Residential, Commercial, Docks).",
     "gallery.projects.items": "The first three projects also appear on the home page.",
-    "team.members.items[].photo": "Portrait (taller than wide) photos with a transparent or plain background work best.",
+    "team.members.items[].photo":
+      "Optional. Portrait (taller than wide) photos with a transparent or plain background work best. Without a photo, the text takes the whole row.",
+    "gallery.projects.items[].before.photo": "Both photos are needed - a project without both is not shown on the site.",
     "serviceAreas.hero.sub": "Mention your address here if it changes.",
+  },
+  // Edited in the "How it looks on the site" panel of the drone photo instead.
+  hidden: ["home.drone.imageAlt"],
+  // Shape of photos inside text records, for the panel's preview (natural shape when not listed).
+  photoFrames: {
+    "gallery.projects.items[].before": "aspect-[3/4]",
+    "gallery.projects.items[].after": "aspect-[3/4]",
   },
   long: ["body", "bio", "sub", "a", "text", "blurb", "long", "short", "doneText"],
   itemNouns: {

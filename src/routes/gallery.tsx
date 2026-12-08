@@ -47,6 +47,8 @@ function GalleryPage() {
                   before={resolveImage(item.before.photo)}
                   after={resolveImage(item.after.photo)}
                   alt={item.label}
+                  beforeLook={item.before}
+                  afterLook={item.after}
                 />
                 <div className="mt-3 text-sm font-semibold text-navy">{item.label}</div>
               </div>

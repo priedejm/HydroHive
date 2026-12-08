@@ -77,6 +77,7 @@ export const MEDIA_SLOTS = {
   "site-logo": {
     group: "Site-wide & Contact Info",
     type: "single",
+    settings: "site.photos.headerLogo",
     label: "Logo in the top menu bar",
     hint: LOGO_HINT,
     fallback: logo,
@@ -84,6 +85,7 @@ export const MEDIA_SLOTS = {
   "footer-logo": {
     group: "Site-wide & Contact Info",
     type: "single",
+    settings: "site.photos.footerLogo",
     label: "Logo in the footer",
     hint: LOGO_HINT,
     fallback: wordmark,
@@ -93,6 +95,8 @@ export const MEDIA_SLOTS = {
   "home-residential": {
     group: "Home",
     type: "single",
+    settings: "home.photos.residential",
+    frame: "aspect-[4/3]",
     label: "Residential card photo",
     hint: PHOTO_HINT,
     fallback: powerWashingSideofHouse,
@@ -100,6 +104,8 @@ export const MEDIA_SLOTS = {
   "home-commercial": {
     group: "Home",
     type: "single",
+    settings: "home.photos.commercial",
+    frame: "aspect-[4/3]",
     label: "Commercial card photo",
     hint: PHOTO_HINT,
     fallback: aptCommercial2,
@@ -107,6 +113,8 @@ export const MEDIA_SLOTS = {
   "home-dock": {
     group: "Home",
     type: "single",
+    settings: "home.photos.dock",
+    frame: "aspect-[4/3]",
     label: "Docks card photo",
     hint: PHOTO_HINT,
     fallback: dockFinal,
@@ -114,6 +122,8 @@ export const MEDIA_SLOTS = {
   "home-drone": {
     group: "Home",
     type: "single",
+    settings: "home.photos.drone",
+    frame: "aspect-[3/4]",
     label: "Drone section photo",
     hint: "Portrait (taller than wide) photos work best.",
     fallback: dronFlying2,
@@ -123,6 +133,8 @@ export const MEDIA_SLOTS = {
   "residential-photo": {
     group: "Residential",
     type: "single",
+    settings: "residential.photos.main",
+    frame: "aspect-[4/3]",
     label: "Main photo",
     hint: "Also used on the Services page. " + PHOTO_HINT,
     fallback: powerWashingSideofHouse,
@@ -130,6 +142,8 @@ export const MEDIA_SLOTS = {
   "residential-gallery": {
     group: "Residential",
     type: "list",
+    settings: "residential.photos.gallery",
+    frame: "aspect-[3/4]",
     label: "Recent residential work (photos & videos)",
     hint: "Photos and videos (MP4, MOV or WebM, up to 140MB each). Shown three across, newest at the end - use the arrows to reorder. The section stays hidden until you add something.",
     videos: true,
@@ -138,6 +152,8 @@ export const MEDIA_SLOTS = {
   "commercial-photo": {
     group: "Commercial",
     type: "single",
+    settings: "commercial.photos.main",
+    frame: "aspect-[4/3]",
     label: "Main photo",
     hint: "Also used on the Services page. " + PHOTO_HINT,
     fallback: aptCommercial,
@@ -145,6 +161,8 @@ export const MEDIA_SLOTS = {
   "commercial-gallery": {
     group: "Commercial",
     type: "list",
+    settings: "commercial.photos.gallery",
+    frame: "aspect-[3/4]",
     label: "Recent commercial work (photos & videos)",
     hint: "Photos and videos (MP4, MOV or WebM, up to 140MB each). Shown three across; portrait (taller than wide) works best.",
     videos: true,
@@ -157,6 +175,8 @@ export const MEDIA_SLOTS = {
   "dock-photo": {
     group: "Docks",
     type: "single",
+    settings: "dock.photos.main",
+    frame: "aspect-[4/3]",
     label: "Main photo",
     hint: "Also used on the Services page. " + PHOTO_HINT,
     fallback: dockFinal,
@@ -164,6 +184,8 @@ export const MEDIA_SLOTS = {
   "dock-gallery": {
     group: "Docks",
     type: "list",
+    settings: "dock.photos.gallery",
+    frame: "aspect-[3/4]",
     label: "Recent dock work (photos & videos)",
     hint: "Photos and videos (MP4, MOV or WebM, up to 140MB each). Shown three across, newest at the end - use the arrows to reorder. The section stays hidden until you add something.",
     videos: true,
@@ -172,6 +194,8 @@ export const MEDIA_SLOTS = {
   "drone-photo": {
     group: "Drone Cleaning",
     type: "single",
+    settings: "drone.photos.main",
+    frame: "aspect-[4/3]",
     label: "Main photo",
     hint: "Also used on the Services page. " + PHOTO_HINT,
     fallback: droneFlying,
@@ -179,6 +203,8 @@ export const MEDIA_SLOTS = {
   "drone-gallery": {
     group: "Drone Cleaning",
     type: "list",
+    settings: "drone.photos.gallery",
+    frame: "aspect-[3/4]",
     label: "Recent drone work (photos & videos)",
     hint: "Photos and videos (MP4, MOV or WebM, up to 140MB each). Shown three across, newest at the end - use the arrows to reorder. The section stays hidden until you add something.",
     videos: true,
@@ -189,6 +215,8 @@ export const MEDIA_SLOTS = {
   "team-hero": {
     group: "Meet the Hive",
     type: "single",
+    settings: "team.photos.hero",
+    frame: "aspect-[4/3]",
     label: "Crew photo at the top of the page",
     hint: "Team member portraits are edited with each person under Text & Content.",
     fallback: working,

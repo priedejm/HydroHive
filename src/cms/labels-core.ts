@@ -27,6 +27,10 @@ export type LabelConfig = {
   long: string[];
   /** What one item in a list is called, by list path ("team.members" -> "Team member"). */
   itemNouns?: Record<string, string>;
+  /** Content paths the text editor never shows (edited elsewhere, e.g. in a photo panel). Same "[]" form as `fields`. */
+  hidden?: string[];
+  /** Frame shape (Tailwind aspect class) of photos inside text records, by record path, for the photo panel's preview. */
+  photoFrames?: Record<string, string>;
 };
 
 export type Path = (string | number)[];
